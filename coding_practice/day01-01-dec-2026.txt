@@ -1,0 +1,13 @@
+#day 01 - basics
+## ansible task - install nginx on pathnes server
+rewrite this YAML manually:
+
+---
+- name: install ngnix on pathnex server
+  host: all
+  become: yes
+  tasks:
+     - name: install ngnix
+       yum:
+         name: ngnix
+         state: present
