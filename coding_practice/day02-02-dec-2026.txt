@@ -1,0 +1,35 @@
+Day 02
+
+install & enable nginx
+- name: install and start nginx on pathnex
+  hosts: all
+  become: yes
+
+  tasks:
+    - name: install nginx
+      yum:
+        name: nginx
+        state: present
+
+    - name: enable nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_instance" "pathnexEC2" {
+  ami           = "ami-0abcd1234abcd1234"
+  instance_type = "r5.2xlarge"
+
+  tags = {
+    name        = "pathnex-server"
+    environment = "training"
+    owner       = "pathnexstudent"
+  }
+}
+
